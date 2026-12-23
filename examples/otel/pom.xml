@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>io.noevane.examples</groupId>
+  <groupId>io.github.noevane.examples</groupId>
   <artifactId>otlp-example</artifactId>
   <version>0.1.0</version>
   <properties>

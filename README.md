@@ -20,13 +20,13 @@ cat run.jsonl
 
 ## 接入应用
 
-Maven 坐标为 `io.noevane:noevane-sdk:0.1.0`，Java 包名和模块名均为 `io.noevane.sdk`。
+Maven 坐标为 `io.github.noevane:noevane-sdk:0.1.0`，Java 包名和模块名均为 `io.noevane.sdk`。
 
 当前版本尚未发布到 Maven Central。在 SDK 源码目录运行 `mvn install`，然后在使用同一 Maven 本地仓库的应用中添加以下依赖。团队也可以把 JAR 和 POM 发布到自己的 Maven 仓库。
 
 ```xml
 <dependency>
-  <groupId>io.noevane</groupId>
+  <groupId>io.github.noevane</groupId>
   <artifactId>noevane-sdk</artifactId>
   <version>0.1.0</version>
 </dependency>
