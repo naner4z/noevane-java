@@ -1,8 +1,8 @@
-package io.github.naner4z.noevane;
+package io.noevane.sdk;
 
-import static io.github.naner4z.noevane.Metadata.counter;
-import static io.github.naner4z.noevane.Metadata.identifier;
-import static io.github.naner4z.noevane.Metadata.label;
+import static io.noevane.sdk.Metadata.counter;
+import static io.noevane.sdk.Metadata.identifier;
+import static io.noevane.sdk.Metadata.label;
 
 import java.io.IOException;
 import java.nio.file.Path;

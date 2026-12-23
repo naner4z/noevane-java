@@ -1,4 +1,4 @@
-package io.github.naner4z.noevane;
+package io.noevane.sdk;
 
 import static org.junit.jupiter.api.Assertions.*;
 

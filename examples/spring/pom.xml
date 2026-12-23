@@ -1,6 +1,6 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
   <modelVersion>4.0.0</modelVersion>
-  <groupId>io.github.naner4z.noevane</groupId>
+  <groupId>io.noevane.examples</groupId>
   <artifactId>spring-example</artifactId>
   <version>0.1.0</version>
   <properties>
@@ -10,8 +10,8 @@
   </properties>
   <dependencies>
     <dependency>
-      <groupId>io.github.naner4z</groupId>
-      <artifactId>noevane-java</artifactId>
+      <groupId>io.noevane</groupId>
+      <artifactId>noevane-sdk</artifactId>
       <version>0.1.0</version>
     </dependency>
     <dependency>

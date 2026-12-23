@@ -1,4 +1,4 @@
-# Noevane Java
+# Noevane Java SDK
 
 在 Java 应用里记录一次 Agent 任务中的模型用量、首响应时间、工具调用、上下文变化和父子关系。使用 JDK 11+，SDK 无第三方运行时依赖。
 
@@ -10,7 +10,7 @@
 
 ```sh
 mvn clean install
-java -cp target/noevane-java-0.1.0.jar examples/Example.java --file run.jsonl
+java -cp target/noevane-sdk-0.1.0.jar examples/Example.java --file run.jsonl
 cat run.jsonl
 ```
 
@@ -20,12 +20,14 @@ cat run.jsonl
 
 ## 接入应用
 
-在 SDK 源码目录运行 `mvn install`，然后在同一 Maven 本地仓库下的应用中添加依赖。当前版本尚未发布到 Maven Central。团队使用时也可以把构建出的 JAR 和 POM 发布到自己的 Maven 仓库。
+Maven 坐标为 `io.noevane:noevane-sdk:0.1.0`，Java 包名和模块名均为 `io.noevane.sdk`。
+
+当前版本尚未发布到 Maven Central。在 SDK 源码目录运行 `mvn install`，然后在使用同一 Maven 本地仓库的应用中添加以下依赖。团队也可以把 JAR 和 POM 发布到自己的 Maven 仓库。
 
 ```xml
 <dependency>
-  <groupId>io.github.naner4z</groupId>
-  <artifactId>noevane-java</artifactId>
+  <groupId>io.noevane</groupId>
+  <artifactId>noevane-sdk</artifactId>
   <version>0.1.0</version>
 </dependency>
 ```
@@ -33,7 +35,7 @@ cat run.jsonl
 一个应用进程共用一个 `Noevane` 客户端，进程退出时关闭。每个任务新建一个 Session。以一次调用为单位创建 Span，在成功、失败或取消时明确标记状态，离开作用域时上报。下面是包装业务方法的示意代码，模型请求和返回内容都留在应用内。
 
 ```java
-import io.github.naner4z.noevane.Noevane;
+import io.noevane.sdk.Noevane;
 
 // client 由应用管理。runId 是本次业务任务的唯一 ID。
 var run = client.session(runId, "invoice-agent");
@@ -69,7 +71,7 @@ try (var call = run.model("billing")) {
 在业务机运行 `noevane serve` 或已部署的 [Noevane 节点](https://github.com/naner4z/noevane/blob/main/docs/servers.md)。应用中使用 `new Noevane()`，默认访问 `127.0.0.1:4319`。自定义端口可使用 `new Noevane(port)`。应用和接收端需共享回环网络，容器内尤其要注意这一点。
 
 ```sh
-java -cp target/noevane-java-0.1.0.jar examples/Example.java 4319
+java -cp target/noevane-sdk-0.1.0.jar examples/Example.java 4319
 ```
 
 复制程序打印的 `noevane trace` 命令，在采集服务使用的存储目录执行。多机模式在中心执行 `sudo /opt/noevane/hubctl trace <trace-id> --json`。示例应有两条父子关联。客户端发送前会检查服务标记，禁用代理和重定向。端口标记只用于识别服务，本机进程须可信。

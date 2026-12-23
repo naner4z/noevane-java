@@ -1,4 +1,4 @@
-import io.github.naner4z.noevane.Noevane;
+import io.noevane.sdk.Noevane;
 import java.util.UUID;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.annotation.Bean;

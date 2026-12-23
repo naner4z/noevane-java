@@ -1,4 +1,4 @@
-import io.github.naner4z.noevane.Noevane;
+import io.noevane.sdk.Noevane;
 import java.nio.file.Path;
 import java.util.UUID;
 
